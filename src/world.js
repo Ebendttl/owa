@@ -5,6 +5,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { makeDanfo } from './danfo.js';
 import { live } from './people.js';
+import { livePhoto } from './photo-people.js';
 import { makeRoute } from './route.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -182,7 +183,7 @@ export function createWorld(canvas, data, { quality = 'high', still = false } = 
   size();
 
   const state = { s: 0, goal: 0, focus: -1, k: 0, speed: 0, time: 0, look: new T.Vector3(), px: 0, py: 0, first: true };
-  const cam = new T.Vector3(), tgt = new T.Vector3(), a = new T.Vector3(), b2 = new T.Vector3();
+  const tone = new T.Color(), cool = new T.Color(.66, .68, .78), cam = new T.Vector3(), tgt = new T.Vector3(), a = new T.Vector3(), b2 = new T.Vector3();
   function applySky(v) { let i = 0; while (i < SKY.length - 2 && v > SKY[i + 1].k) i++; const p = SKY[i], q = SKY[i + 1], t = clamp((v - p.k) / (q.k - p.k)), o = {}; PALETTE.forEach(c => o[c] = p[c].clone().lerp(q[c], t)); const n = 1 - ease(clamp((v - .1) / .34));
     skyU.top.value.copy(o.top); skyU.mid.value.copy(o.mid); skyU.low.value.copy(o.low); skyU.sun.value.copy(o.sun); seaU.sea.value.copy(o.sea); seaU.fogC.value.copy(o.fog); scene.fog.color.copy(o.fog); skyU.night.value = n; seaU.lit.value = 1 - n * .7;
     const hd = route.heading(state.s), sy = mix(p.sunY, q.sunY, t); skyU.dir.value.set(Math.sin(-hd) * 1 + .34, sy, -1).normalize(); hemi.intensity = mix(p.amb, q.amb, t); hemi.color.copy(o.mid).lerp(new T.Color(1, 1, 1), .35); hemi.groundColor.copy(o.sea).lerp(o.low, .3); sun.intensity = mix(p.dir, q.dir, t); sun.color.copy(o.sun).lerp(new T.Color(1, 1, 1), .25);
@@ -193,7 +194,7 @@ export function createWorld(canvas, data, { quality = 'high', still = false } = 
     state.time += dt; skyU.time.value = state.time; const prev = state.s; state.s += (state.goal - state.s) * (state.first ? 1 : 1 - Math.exp(-dt * 4.6)); state.speed = dt ? mix(state.speed, (state.s - prev) / dt, .2) : 0;
     const s = state.s, n = applySky(lightAt(s)), hd = route.heading(s);
     rig.position.copy(at(s, 2.6)); rig.rotation.set(0, hd, 0); const mv = clamp(Math.abs(state.speed) / 60); bus.position.y = Math.sin(state.time * 21) * .008 * (still ? 0 : .4 + mv); bus.rotation.z = Math.sin(state.time * 2.3) * .006 * mv; bus.rotation.x = -clamp(state.speed / 900, -.03, .03);
-    bus.userData.wheels.forEach(w => { w.rotation.x += (s - prev) / .4; }); for (const p of bus.userData.people) live(p, state.time, p === bus.userData.man ? 0 : bus.rotation.z * 2, still);
+    bus.userData.wheels.forEach(w => { w.rotation.x += (s - prev) / .4; }); const face = ease(clamp((1 - ease(clamp(s / 70)) - .62) / .2)), lamp = tone.setRGB(1.02, .9, .78).lerp(cool, n * .3); for (const m of bus.userData.photos) { m.visible = face > .01 && !!m.userData.U.map.value; if (m.visible) livePhoto(m, state.time, lamp, face, still, m === bus.userData.photos[0] ? 1 : .84); } const solid = face < .99 || !bus.userData.photos[0].userData.U.map.value; for (const p of bus.userData.people) p.visible = solid; if (solid) for (const p of bus.userData.people) live(p, state.time, p === bus.userData.man ? 0 : bus.rotation.z * 2, still);
     sky.position.set(rig.position.x, 0, rig.position.z); sea.position.x = rig.position.x; sea.position.z = rig.position.z;
     name.visible = state.s < 260; fill.target.position.copy(rig.position); fill.position.copy(camera.position).add(a.set(0, 5, 0)); fill.intensity = mix(.25, 1.9, 1 - ease(clamp(s / 110))) + n * .6; sun.target.position.copy(rig.position); sun.position.copy(rig.position).addScaledVector(skyU.dir.value.clone().setY(Math.max(.34, skyU.dir.value.y + .25)).normalize(), 40).add(a.set(12, 6, 26));
     // camera: beside the bus at the start, behind it on the road, square to a billboard at a stop

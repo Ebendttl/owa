@@ -2,6 +2,7 @@
 // stripes, engine vents, a sliding side door on its rail, a roof rack with loads, and a conductor.
 import * as T from 'three';
 import { makePerson } from './people.js';
+import { photoPerson } from './photo-people.js';
 import { CONDUCTOR, DRIVER, PASSENGERS } from './crew.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -115,7 +116,9 @@ for (const y of [-.255, .255]) { const o = new T.Mesh(new RoundedBoxGeometry(W -
   // the conductor stands on the step in the doorway, one hand on the roof edge, leaning out over the road
   const man = makePerson(CONDUCTOR); man.position.set(-W / 2 - .035, .475, .5); man.rotation.set(0, -Math.PI / 2 + .22, 0); const lean = new T.Group(); lean.add(man); bus.add(lean); man.userData.always = false; man.children[0].rotation.x = .1; people.push(man);
 
-  bus.traverse(o => { if (o.isMesh) o.castShadow = o.material !== glass; }); people.forEach(p => { if (p !== man) p.traverse(o => { o.castShadow = false; }); });
-  bus.userData = { wheels: bus.children.filter(c => c.name === 'wheel'), glass, people, man, tailOn };
+  // seen from the kerb, the same people as photographs: [who, across the bus, along it, feet or seat height]
+  const photos = [['conductor', -W / 2 - .13, .36, .455], ['gele', -.5, 1.36, .9], ['fila', -.12, .2, .9], ['braids', -.62, -.7, .9], ['student', -.36, -1.1, .9]].map(([who, x, z, y]) => { const m = photoPerson(who); m.position.set(x, y, z); m.rotation.y = -Math.PI / 2; bus.add(m); return m; });
+  bus.traverse(o => { if (o.isMesh) o.castShadow = o.material !== glass && !photos.includes(o); }); people.forEach(p => { if (p !== man) p.traverse(o => { o.castShadow = false; }); });
+  bus.userData = { wheels: bus.children.filter(c => c.name === 'wheel'), glass, people, photos, man, tailOn };
   return bus;
 }
