@@ -1,0 +1,4 @@
+{ "$schema": "https://openapi.vercel.sh/vercel.json", "framework": "vite",
+  "functions": { "api/conductor.js": { "includeFiles": "public/data/archive.json", "maxDuration": 25 } },
+  "headers": [ { "source": "/(shots|thumbs|fonts|assets)/(.*)", "headers": [ { "key": "cache-control", "value": "public, max-age=604800" } ] },
+    { "source": "/((?!play/).*)", "headers": [ { "key": "x-content-type-options", "value": "nosniff" }, { "key": "referrer-policy", "value": "strict-origin-when-cross-origin" }, { "key": "x-frame-options", "value": "SAMEORIGIN" } ] } ] }
