@@ -14,7 +14,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const data = await fetch('/data/archive.json').then(r => r.json());
 const { stops, days, projects } = data, route = makeRoute(stops), PX = 2.5;
 $('n-gone').textContent = data.totals.gone; $('n-all').textContent = data.totals.all;
-buildDepot(); buildFindings();
+buildDepot(); buildPairs(); buildFindings();
 
 // ---------- the ride ----------
 let world = null, current = -1, open = -1, riding = null, sound = null;
@@ -96,6 +96,12 @@ function buildDepot() {
   const names = [...new Set(stops.map(s => s.proj))]; const all = document.createElement('button'); all.textContent = 'Everything'; all.setAttribute('aria-pressed', 'true'); $('filters').append(all, ...names.map(n => { const b = document.createElement('button'); b.textContent = projects[n].name; b.dataset.p = n; b.setAttribute('aria-pressed', 'false'); return b; }));
   $('filters').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('filters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('grid').querySelectorAll('li').forEach(l => l.hidden = !!b.dataset.p && l.dataset.p !== b.dataset.p); };
   $('grid').append(...stops.map((s, i) => { const li = document.createElement('li'); li.dataset.p = s.proj; li.innerHTML = '<button class="card"><span class="pic"><img loading="lazy" width="640" height="400"></span><b></b><time></time><em></em></button>'; const im = li.querySelector('img'); im.src = s.thumb; im.alt = ''; li.querySelector('b').textContent = s.title; li.querySelector('time').textContent = `${s.name}, ${s.when}`; li.querySelector('em').textContent = s.caption; li.firstChild.onclick = () => show(i); return li; }));
+}
+function buildPairs() {
+  if (!data.compared?.length) { $('compared').hidden = true; return; }
+  for (const id of data.compared) { const i = stops.findIndex(s => s.id === id), s = stops[i], b = stops.find(x => x.id === s.before); const el = document.createElement('article'); el.className = 'pair';
+    el.innerHTML = '<button class="two"><span><img loading="lazy" alt="" width="768" height="480"></span><span><img loading="lazy" alt="" width="768" height="480"></span></button><div><h3></h3><dl><div><dt>My commit said</dt><dd class="said"></dd></div><div><dt>Gemini saw</dt><dd class="saw"></dd></div></dl></div>';
+    const [x, y] = el.querySelectorAll('img'); x.src = b.thumb; y.src = s.thumb; el.querySelector('h3').textContent = `${s.name}, ${b.when} to ${s.when.split(', ').at(-1)}`; el.querySelector('.said').textContent = s.msg; el.querySelector('.saw').textContent = s.seen; const go = el.querySelector('button'); go.setAttribute('aria-label', `Open ${s.title}`); go.onclick = () => show(i); $('pairs').append(el); }
 }
 function buildFindings() {
   for (const f of data.findings) { const el = document.createElement('article'); el.className = 'find'; const t = document.createElement('div'); const h = document.createElement('h3'); h.textContent = f.title; const p = document.createElement('p'); p.textContent = f.text; t.append(h, p); const pics = document.createElement('div');
