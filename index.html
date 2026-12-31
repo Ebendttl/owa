@@ -18,7 +18,7 @@
 <header class="bar">
   <a class="mark" href="#top" aria-label="Ówà, back to the start">Ówà</a>
   <nav aria-label="Main">
-    <a href="#depot">All stops</a><a href="#compared">Gemini</a><a href="#rhythm">Snowflake</a><a href="#findings">Findings</a><a href="#method">Method</a>
+    <a href="#depot">All stops</a><a href="#unseen">Gemini</a><a href="#undrop">Snowflake</a><a href="#findings">Findings</a><a href="#method">Method</a>
     <button id="sound" class="plain" aria-pressed="false">Sound off</button>
     <button id="ask" class="btn dark">Ask the conductor</button>
   </nav>
@@ -48,9 +48,22 @@
   <ol class="grid" id="grid"></ol>
 </div></section>
 
+<section id="unseen" class="band night"><div class="wrap">
+  <div class="head"><h2>Gemini restored screens that nobody had ever seen</h2><p>For 79 days PULSAR could not start. I was writing real pages, but nothing joined them together. Gemini got the code as it was, the error and a picture of the blank screen, then wrote the missing piece, looked at the result and tried again.</p></div>
+  <div id="restorations"></div>
+</div></section>
+
 <section id="compared" class="band sand"><div class="wrap">
   <div class="head"><h2>What I said, and what Gemini saw</h2><p>Gemini got two pictures of the same product, the earlier one first. It was not shown my commit message, only asked what a visitor would notice. Several commits can sit between two pictures, so the message here is the last one.</p></div>
   <div class="pairs" id="pairs"></div>
+</div></section>
+
+<section id="undrop" class="band undrop" data-state="here"><div class="wrap">
+  <div class="u-grid"><div class="u-say"><h2 id="u-title">Go on, delete my 2026</h2><p id="u-text">Snowflake will make you a copy of my year, all 365 days of it. Then you can really delete it.</p>
+    <div class="u-act"><button id="u-go" class="u-btn"><span>Delete my year</span></button><p class="u-count"><strong id="u-days">365</strong><span>days in the table</span></p></div></div>
+    <ol class="u-log" id="u-log" aria-live="polite" aria-label="What was sent to Snowflake"></ol></div>
+  <canvas id="u-lamps" role="img" aria-label="The 365 days as street lights"></canvas>
+  <p class="u-note" id="u-note">Your copy is a zero-copy clone, so it takes no extra space and my original is never touched. Snowflake keeps deleted tables for a day, and <code>UNDROP</code> brings them back. It is the opposite of 404 too.</p>
 </div></section>
 
 <section id="rhythm" class="band lagoon"><div class="wrap">
@@ -83,7 +96,7 @@
       <p>In Yoruba, <i lang="yo">ó wà</i> means “it exists”. In Lagos, it is what you shout when the bus reaches your stop.</p>
       <div class="row"><a class="btn" href="#top">Ride again</a><button class="btn clear" id="f-ask">Ask the conductor</button></div></div>
     <nav class="f-links" aria-label="Footer">
-      <div><h3>This archive</h3><ul><li><a href="#depot">All stops</a></li><li><a href="#compared">What Gemini saw</a></li><li><a href="#rhythm">What Snowflake found</a></li><li><a href="#findings">Findings</a></li><li><a href="#method">Method</a></li></ul></div>
+      <div><h3>This archive</h3><ul><li><a href="#depot">All stops</a></li><li><a href="#unseen">What Gemini restored</a></li><li><a href="#compared">What Gemini saw</a></li><li><a href="#undrop">Delete my 2026</a></li><li><a href="#rhythm">What Snowflake found</a></li><li><a href="#findings">Findings</a></li><li><a href="#method">Method</a></li></ul></div>
       <div><h3>The record</h3><ul><li><a href="https://github.com/Ebendttl/owa">Source code</a></li><li><a href="/data/archive.json">Archive data</a></li><li><a href="https://dev.to/challenges/new-year-2026-12-30">DEV New Year Challenge</a></li></ul></div>
       <div><h3>Ebenezer Akinseinde</h3><ul><li><a href="https://akinseinde.netlify.app/">Portfolio</a></li><li><a href="https://github.com/Ebendttl">GitHub</a></li><li><a href="https://www.linkedin.com/in/ebenezer-akinseinde/">LinkedIn</a></li></ul></div>
     </nav>

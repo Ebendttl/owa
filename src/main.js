@@ -3,6 +3,7 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { makeRoute } from './route.js';
 import { openChat, setupChat } from './chat.js';
 import { makeSound } from './sound.js';
+import { buildRestorations, buildUndrop } from './showpieces.js';
 gsap.registerPlugin(ScrollToPlugin); gsap.ticker.lagSmoothing(0); // a slow device drops frames, it never makes the ride longer
 
 const $ = id => document.getElementById(id), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -14,7 +15,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const data = await fetch('/data/archive.json').then(r => r.json());
 const { stops, days, projects } = data, route = makeRoute(stops), PX = 2.5;
 $('n-gone').textContent = data.totals.gone; $('n-all').textContent = data.totals.all;
-buildDepot(); buildPairs(); buildRhythm(); buildFindings();
+buildDepot(); buildRestorations(data); buildPairs(); buildRhythm(); buildFindings();
 
 // ---------- the ride ----------
 let world = null, current = -1, open = -1, riding = null, sound = null;
@@ -125,6 +126,7 @@ function buildFindings() {
     if (f.days) { pics.className = 'dark-days'; pics.setAttribute('role', 'img'); pics.setAttribute('aria-label', f.alt); for (let d = f.days[0]; d <= f.days[1]; d++) { const i = document.createElement('i'); if (days[d]) i.className = 'on'; pics.append(i); } } else { pics.className = 'pics'; for (const id of f.stops) { const i = stops.findIndex(s => s.id === id); if (i < 0) continue; const b = document.createElement('button'); b.setAttribute('aria-label', `Open ${stops[i].title}`); const im = document.createElement('img'); im.src = stops[i].img; im.loading = 'lazy'; im.alt = ''; b.append(im); b.onclick = () => show(i); pics.append(b); } }
     el.append(t, pics); $('findings').querySelector('.finds').append(el); }
 }
+buildUndrop(data, () => sound?.horn());
 // ---------- the footer: the year as a string of lights ----------
 {
   const c = $('f-canvas'), bus = $('f-bus'), range = $('f-range'), topDay = Math.max(...days); let at = days.indexOf(topDay);
