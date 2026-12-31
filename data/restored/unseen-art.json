@@ -1,0 +1,52 @@
+{
+ "id": "unseen-art",
+ "proj": "pulsar",
+ "sha": "d73de2c",
+ "at": "2026-09-20T15:43:11+01:00",
+ "msg": "feat(art): deterministic generative pulse signatures per object ID",
+ "before": "11:18:13 PM [vite] Pre-transform error: Failed to load url /src/main.tsx (resolved id: /src/main.tsx). Does the file exist?",
+ "diagnosis": "The application bundled duplicate React instances from dependencies, causing React hooks to fail at runtime until React was deduplicated.",
+ "why": "Deduplicating react and react-dom in vite.config.ts resolves multiple copies of React introduced by dependencies, allowing hooks like useId to function properly in PassArt.",
+ "files": {
+  "src/main.tsx": "import React from \"react\";\nimport ReactDOM from \"react-dom/client\";\nimport { PassArt } from \"./components/PassArt.tsx\";\nimport \"./styles/global.css\";\nimport \"./styles/pages.css\";\n\nReactDOM.createRoot(document.getElementById(\"root\")!).render(\n  <React.StrictMode>\n    <main style={{ minHeight: \"100vh\", display: \"grid\", placeItems: \"center\", padding: \"2rem\" }}>\n      <div style={{ width: \"min(80vw, 560px)\", aspectRatio: \"1\" }}>\n        <PassArt seed=\"pulsar\" label=\"Generative pulse signature\" />\n      </div>\n    </main>\n  </React.StrictMode>,\n);\n",
+  "vite.config.ts": "import { defineConfig, loadEnv, type Plugin } from \"vite\";\nimport react from \"@vitejs/plugin-react\";\n\n/**\n * Serves `api/*.ts` Web-standard handlers in dev, the same way Vercel runs\n * them in production, so `npm run dev` is the whole stack.\n */\nfunction apiRoutes(): Plugin {\n  return {\n    name: \"pulsar-api-routes\",\n    configureServer(server) {\n      server.middlewares.use(async (req, res, next) => {\n        const match = req.url?.match(/^\\/api\\/([a-z-]+)(\\?.*)?$/);\n        if (!match) return next();\n        try {\n          const mod = await server.ssrLoadModule(`/api/${match[1]}.ts`);\n          const handler = mod[req.method ?? \"GET\"];\n          if (typeof handler !== \"function\") {\n            res.statusCode = 405;\n            return res.end();\n          }\n          const chunks: Buffer[] = [];\n          for await (const chunk of req) chunks.push(chunk as Buffer);\n          const body = Buffer.concat(chunks);\n          const response: Response = await handler(\n            new Request(`http://localhost${req.url}`, {\n              method: req.method,\n              headers: req.headers as Record<string, string>,\n              body: body.length ? body : undefined,\n            }),\n          );\n          res.statusCode = response.status;\n          response.headers.forEach((value, key) => res.setHeader(key, value));\n          res.end(Buffer.from(await response.arrayBuffer()));\n        } catch (error) {\n          next(error);\n        }\n      });\n    },\n  };\n}\n\nexport default defineConfig(({ mode }) => {\n  // Expose server-only secrets (ENOKI_PRIVATE_KEY) to the dev API routes.\n  Object.assign(process.env, loadEnv(mode, process.cwd(), \"\"));\n  return {\n    plugins: [react(), apiRoutes()],\n    resolve: { dedupe: [\"react\", \"react-dom\"] },\n    build: { target: \"es2022\", sourcemap: true },\n    test: { environment: \"node\", include: [\"src/**/*.test.ts\", \"api/**/*.test.ts\"] },\n  };\n});\n"
+ },
+ "text": "",
+ "elements": 55,
+ "wrote": 15,
+ "author": 2894,
+ "changed": [
+  "vite.config.ts"
+ ],
+ "tries": [
+  {
+   "try": 1,
+   "model": "gemini-3.8-flash",
+   "seconds": 86,
+   "saw": "The main application entry point that renders the generative artwork and loads the stylesheets was missing.",
+   "files": [
+    "src/main.tsx"
+   ],
+   "elements": 0,
+   "result": "Warning: Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:\n1. You migh"
+  },
+  {
+   "try": 2,
+   "model": "gemini-3.8-flash",
+   "seconds": 43,
+   "saw": "The application bundled duplicate React instances from dependencies, causing React hooks to fail at runtime until React was deduplicated.",
+   "files": [
+    "vite.config.ts",
+    "src/main.tsx"
+   ],
+   "elements": 55,
+   "result": "a screen"
+  },
+  {
+   "try": 3,
+   "model": "gemini-3.8-flash",
+   "seconds": 28,
+   "result": "said it was finished"
+  }
+ ]
+}
