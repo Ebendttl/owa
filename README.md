@@ -41,8 +41,8 @@ npm test
 
 The site works with no keys. The conductor answers from the archive in your browser. With `GEMINI_API_KEY` set on the server, `api/conductor.js` answers with Gemini from the same facts and can send the bus to a stop.
 
-- `scripts/compare.mjs` shows Gemini two versions of a product without the commit message and records what it says changed.
-- `snowflake/` loads the record into Snowflake and finds power cuts, comebacks and invisible work with `MATCH_RECOGNIZE`.
+- `scripts/compare.mjs` shows Gemini two versions of a product without the commit message and records what it noticed in `data/seen.json`.
+- `snowflake/load.mjs` loads the record into Snowflake over its SQL REST API and runs `snowflake/02_patterns.sql`, where `MATCH_RECOGNIZE` finds power cuts, comebacks and runs of unseen work. The results are kept in `data/patterns.json`, so the site needs no live connection.
 
 The picture and visitor checks in `scripts/*.cjs` use Playwright, which is not in `package.json`. They look for it where I keep it, so change the path at the top to run them.
 
