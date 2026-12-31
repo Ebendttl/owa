@@ -1,0 +1,250 @@
+{
+ "ran": "2026-12-31T20:49:13.817Z",
+ "power_cuts": [
+  {
+   "from_day": "2026-01-17",
+   "to_day": "2026-02-18",
+   "nights": 33
+  },
+  {
+   "from_day": "2026-01-01",
+   "to_day": "2026-01-15",
+   "nights": 15
+  },
+  {
+   "from_day": "2026-06-10",
+   "to_day": "2026-06-17",
+   "nights": 8
+  },
+  {
+   "from_day": "2026-09-11",
+   "to_day": "2026-09-18",
+   "nights": 8
+  },
+  {
+   "from_day": "2026-02-21",
+   "to_day": "2026-02-26",
+   "nights": 6
+  },
+  {
+   "from_day": "2026-10-10",
+   "to_day": "2026-10-14",
+   "nights": 5
+  },
+  {
+   "from_day": "2026-11-13",
+   "to_day": "2026-11-17",
+   "nights": 5
+  },
+  {
+   "from_day": "2026-09-23",
+   "to_day": "2026-09-27",
+   "nights": 5
+  },
+  {
+   "from_day": "2026-02-28",
+   "to_day": "2026-03-03",
+   "nights": 4
+  },
+  {
+   "from_day": "2026-03-29",
+   "to_day": "2026-04-01",
+   "nights": 4
+  },
+  {
+   "from_day": "2026-04-03",
+   "to_day": "2026-04-06",
+   "nights": 4
+  },
+  {
+   "from_day": "2026-04-18",
+   "to_day": "2026-04-21",
+   "nights": 4
+  },
+  {
+   "from_day": "2026-08-16",
+   "to_day": "2026-08-19",
+   "nights": 4
+  },
+  {
+   "from_day": "2026-10-01",
+   "to_day": "2026-10-04",
+   "nights": 4
+  },
+  {
+   "from_day": "2026-11-06",
+   "to_day": "2026-11-09",
+   "nights": 4
+  },
+  {
+   "from_day": "2026-03-21",
+   "to_day": "2026-03-23",
+   "nights": 3
+  },
+  {
+   "from_day": "2026-04-14",
+   "to_day": "2026-04-16",
+   "nights": 3
+  },
+  {
+   "from_day": "2026-10-18",
+   "to_day": "2026-10-20",
+   "nights": 3
+  },
+  {
+   "from_day": "2026-12-11",
+   "to_day": "2026-12-13",
+   "nights": 3
+  },
+  {
+   "from_day": "2026-12-26",
+   "to_day": "2026-12-28",
+   "nights": 3
+  }
+ ],
+ "comebacks": [
+  {
+   "went_dark": "2026-06-10",
+   "came_back": "2026-06-18",
+   "burst_ended": "2026-06-20",
+   "nights": 8,
+   "burst_days": 3,
+   "burst_size": 60
+  }
+ ],
+ "invisible_work": [
+  {
+   "project": "mealmagic",
+   "from_sha": "95abb14",
+   "to_sha": "d80bb3c",
+   "versions_nobody_saw": 6,
+   "minutes_spent": 63
+  },
+  {
+   "project": "trackr",
+   "from_sha": "7721abf",
+   "to_sha": "7bdbb81",
+   "versions_nobody_saw": 2,
+   "minutes_spent": 1730
+  },
+  {
+   "project": "pulsar",
+   "from_sha": "b07c6ac",
+   "to_sha": "9d93343",
+   "versions_nobody_saw": 1,
+   "minutes_spent": 5
+  },
+  {
+   "project": "iq-gen",
+   "from_sha": "4131ae7e",
+   "to_sha": "e087747c",
+   "versions_nobody_saw": 1,
+   "minutes_spent": 61
+  },
+  {
+   "project": "iq-gen",
+   "from_sha": "a5aab80f",
+   "to_sha": "ace93e53",
+   "versions_nobody_saw": 1,
+   "minutes_spent": 56
+  }
+ ],
+ "lost_addresses": [
+  {
+   "repo": "AskPay",
+   "addresses": 140,
+   "gone": 137,
+   "percent_gone": 98
+  },
+  {
+   "repo": "payflow-protocol",
+   "addresses": 51,
+   "gone": 47,
+   "percent_gone": 92
+  },
+  {
+   "repo": "trackr",
+   "addresses": 18,
+   "gone": 16,
+   "percent_gone": 89
+  },
+  {
+   "repo": "gatepass",
+   "addresses": 11,
+   "gone": 8,
+   "percent_gone": 73
+  },
+  {
+   "repo": "chain-reaction",
+   "addresses": 10,
+   "gone": 7,
+   "percent_gone": 70
+  },
+  {
+   "repo": "TradeLink",
+   "addresses": 9,
+   "gone": 9,
+   "percent_gone": 100
+  },
+  {
+   "repo": "DFund",
+   "addresses": 8,
+   "gone": 8,
+   "percent_gone": 100
+  },
+  {
+   "repo": "reol-nexus",
+   "addresses": 5,
+   "gone": 2,
+   "percent_gone": 40
+  },
+  {
+   "repo": "MindPulse",
+   "addresses": 5,
+   "gone": 2,
+   "percent_gone": 40
+  },
+  {
+   "repo": "iranti",
+   "addresses": 3,
+   "gone": 0,
+   "percent_gone": 0
+  },
+  {
+   "repo": "Stacks-Aegis",
+   "addresses": 3,
+   "gone": 0,
+   "percent_gone": 0
+  },
+  {
+   "repo": "PulseGrid",
+   "addresses": 3,
+   "gone": 0,
+   "percent_gone": 0
+  },
+  {
+   "repo": "pinpoint",
+   "addresses": 1,
+   "gone": 0,
+   "percent_gone": 0
+  },
+  {
+   "repo": "Vouch",
+   "addresses": 1,
+   "gone": 0,
+   "percent_gone": 0
+  },
+  {
+   "repo": "iq-gen",
+   "addresses": 1,
+   "gone": 0,
+   "percent_gone": 0
+  },
+  {
+   "repo": "PULSAR",
+   "addresses": 1,
+   "gone": 0,
+   "percent_gone": 0
+  }
+ ]
+}
