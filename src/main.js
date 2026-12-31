@@ -102,5 +102,18 @@ function buildFindings() {
     if (f.days) { pics.className = 'dark-days'; pics.setAttribute('role', 'img'); pics.setAttribute('aria-label', f.alt); for (let d = f.days[0]; d <= f.days[1]; d++) { const i = document.createElement('i'); if (days[d]) i.className = 'on'; pics.append(i); } } else { pics.className = 'pics'; for (const id of f.stops) { const i = stops.findIndex(s => s.id === id); if (i < 0) continue; const b = document.createElement('button'); b.setAttribute('aria-label', `Open ${stops[i].title}`); const im = document.createElement('img'); im.src = stops[i].img; im.loading = 'lazy'; im.alt = ''; b.append(im); b.onclick = () => show(i); pics.append(b); } }
     el.append(t, pics); $('findings').querySelector('.finds').append(el); }
 }
+// ---------- the footer: the year as a string of lights ----------
+{
+  const c = $('f-canvas'), bus = $('f-bus'), range = $('f-range'), topDay = Math.max(...days); let at = days.indexOf(topDay);
+  const draw = () => { const w = c.clientWidth, h = c.clientHeight; if (!w) return; const r = Math.min(2, devicePixelRatio || 1), g = c.getContext('2d'); c.width = w * r; c.height = h * r; g.scale(r, r); const x = d => 5 + d / 364 * (w - 10), y = h - 30, tall = y - 12, thin = Math.max(.7, Math.min(1.4, w / 940));
+    g.fillStyle = '#2b261a'; g.fillRect(0, y, w, 6); g.fillStyle = '#5b523b'; for (let k = 0; k < w; k += 18) g.fillRect(k, y + 2.5, 9, 1);
+    days.forEach((n, d) => { const top = n ? y - 16 - Math.sqrt(n / topDay) * (tall - 16) : y - 9, on = d === at; g.fillStyle = n ? (on ? '#fff' : '#7d6a34') : '#4a4331'; g.fillRect(x(d) - thin / 2, top, thin, y - top); if (!n) return; const s = 1 + Math.sqrt(n / topDay) * 1.9, glow = g.createRadialGradient(x(d), top, 0, x(d), top, s * 5); glow.addColorStop(0, 'rgba(255,182,18,.5)'); glow.addColorStop(1, 'rgba(255,182,18,0)'); g.fillStyle = glow; g.fillRect(x(d) - s * 5, top - s * 5, s * 10, s * 10); g.fillStyle = on ? '#fff' : '#ffcf66'; g.beginPath(); g.arc(x(d), top, s, 0, 7); g.fill(); });
+    g.fillStyle = '#b9b09a'; g.font = '600 13px Archivo, Arial'; const step = w < 640 ? 3 : 1; for (let m = 0; m < 12; m += step) { const d = (Date.UTC(2026, m, 1) - Date.UTC(2026, 0, 1)) / 864e5; g.fillText(MONTH[m].slice(0, 3), x(d), h - 2); }
+    bus.style.transform = `translateX(${Math.max(46, Math.min(w - 46, x(at)))}px)`; };
+  const pick = d => { at = d; range.value = d; $('f-day').textContent = dayName(d); $('f-did').textContent = days[d] ? plural(days[d], 'contribution') : 'No contributions, so the light is off'; range.setAttribute('aria-valuetext', `${dayName(d)}, ${plural(days[d], 'contribution')}`); draw(); };
+  range.oninput = () => pick(+range.value); range.onpointermove = e => { if (e.pointerType === 'mouse') { const b = range.getBoundingClientRect(); pick(Math.round(clamp((e.clientX - b.left - 5) / (b.width - 10)) * 364)); } };
+  $('f-ride').onclick = () => { if (world) { world.focus(-1); gsap.to(window, { scrollTo: yFor(route.dayPos(at) + 4), duration: 2.4, ease: 'power3.inOut' }); } else show(stops.map((s, i) => [Math.abs(s.day - at), i]).sort((a, b) => a[0] - b[0])[0][1]); };
+  pick(at); document.fonts.ready.then(draw); new ResizeObserver(draw).observe($('f-canvas')); $('f-ask').onclick = () => openChat();
+}
 setupChat(data, i => { if (world) { rideTo(i); } else show(i); });
 $('ask').onclick = () => openChat();
