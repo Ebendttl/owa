@@ -19,7 +19,9 @@ buildDepot(); buildPairs(); buildRhythm(); buildFindings();
 // ---------- the ride ----------
 let world = null, current = -1, open = -1, riding = null, sound = null;
 const ride = $('top'), canvas = $('world');
-const flat = () => { document.documentElement.classList.add('no3d'); };
+const flat = () => { document.documentElement.classList.add('no3d'); toHash(); };
+// a link such as /#rhythm must still land there once the ride has its real length
+function toHash() { const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (el && el !== ride) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'instant' })); }
 addEventListener('scroll', onScroll, { passive: true });
 if (calm || plain) flat(); else start().catch(e => { console.warn('The 3D ride could not start:', e.message); flat(); });
 
@@ -30,7 +32,7 @@ async function start() {
   const asked = new URLSearchParams(location.search).get('quality');
   world = createWorld(canvas, data, { quality: asked || (small ? 'mid' : 'high') }); window.__owa = world;
   ride.style.height = `calc(${Math.round((route.length) * PX)}px + 100vh)`;
-  sound = makeSound(); drawGraph(); onScroll(); world.state.s = world.state.goal;
+  toHash(); sound = makeSound(); drawGraph(); onScroll(); world.state.s = world.state.goal;
   addEventListener('resize', () => { world.size(); drawGraph(); onScroll(); });
   let last = performance.now(), slow = 0, n = 0, seen = true;
   new IntersectionObserver(e => { seen = e[0].isIntersecting; last = performance.now(); }).observe(ride);
