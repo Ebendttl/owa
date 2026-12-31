@@ -18,9 +18,10 @@ export function brief(a) {
     'PROJECTS: ' + Object.entries(a.projects).map(([k, p]) => `[${k}] ${p.name}: ${p.what} Stack: ${p.stack}. Code: ${p.repo} Live today: ${p.live} ${p.credit || ''} ${p.note || ''}`).join('\n'),
     'STOPS in road order: ' + a.stops.map(s => `[${s.id}] ${s.when}, ${s.name}: ${s.title}. ${s.caption}${s.msg ? ` Commit ${s.sha} said "${s.msg}".` : ' (a picture saved at the time, not a rebuild)'}${s.seen ? ` A model shown only the pictures saw: ${s.seen}` : ''}`).join('\n'),
     'FINDINGS: ' + a.findings.map(f => `${f.title}. ${f.text}`).join('\n'), 'OPEN SOURCE: ' + a.openSource,
+    a.patterns && `PATTERNS found by Snowflake with MATCH_RECOGNIZE: ${a.patterns.cuts.length} dark stretches of three days or more. ${a.patterns.comebacks.map(c => `A comeback: dark ${date(c.dark[0])} to ${date(c.dark[1])}, then ${c.size} contributions from ${date(c.burst[0])} to ${date(c.burst[1])}`).join('. ')}. Runs of versions whose opening picture never changed: ${a.patterns.unseen.map(u => `${u.proj}, ${u.versions} in a row`).join('; ')}.`,
     'METHOD: a script checks out one commit, starts the app, opens it in a real browser and takes its picture. No secrets are used.',
     'NAME: "ó wà" is Yoruba for "it exists", and what passengers shout in a Lagos danfo when the bus reaches their stop. The author is Ebenezer Akinseinde, a full-stack developer in Lagos: https://akinseinde.netlify.app/',
-  ].join('\n\n');
+  ].filter(Boolean).join('\n\n');
 }
 const RULES = `You are the conductor on a Lagos danfo that drives through one developer's 2026. Visitors, many of them judges of a coding challenge, ask you about his projects and his year.
 Answer only from the ARCHIVE below. If it does not say, tell them plainly that you do not know, and suggest something you can answer. Never guess a number, a date, a user count or a result. Lead with the direct answer. Do not mention the archive, notes or records you read from; give a web address when it helps.
