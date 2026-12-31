@@ -1,0 +1,49 @@
+{
+ "id": "unseen-hero",
+ "proj": "pulsar",
+ "sha": "a9c4030",
+ "at": "2026-09-28T10:26:50+01:00",
+ "msg": "feat(hero): physically-flavoured pulsar that reacts to real mints",
+ "before": "10:24:48 PM [vite] Pre-transform error: Failed to load url /src/main.tsx (resolved id: /src/main.tsx). Does the file exist?",
+ "diagnosis": "Vite resolved duplicate copies of React from dependencies, which caused React hooks inside components to fail.",
+ "why": "Configured Vite to deduplicate react and react-dom so all components share the same React instance.",
+ "files": {
+  "src/main.tsx": "import React from \"react\";\nimport ReactDOM from \"react-dom/client\";\nimport { PulsarCanvas } from \"./components/PulsarCanvas.tsx\";\nimport \"./styles/global.css\";\nimport \"./styles/pages.css\";\n\nfunction App() {\n  return (\n    <div className=\"app\">\n      <header className=\"header\">\n        <div className=\"container header-inner\">\n          <div className=\"logo\">\n            <svg className=\"logo-mark\" viewBox=\"0 0 28 28\" fill=\"none\">\n              <circle cx=\"14\" cy=\"14\" r=\"12\" stroke=\"currentColor\" strokeWidth=\"1.5\" strokeOpacity=\"0.3\" />\n              <line className=\"beam\" x1=\"14\" y1=\"2\" x2=\"14\" y2=\"26\" stroke=\"var(--solar)\" strokeWidth=\"2\" strokeLinecap=\"round\" />\n            </svg>\n            PULSAR\n          </div>\n          <div className=\"net-pill\">\n            <span className=\"live-dot\" /> testnet\n          </div>\n        </div>\n      </header>\n      <main className=\"hero\">\n        <PulsarCanvas className=\"hero-canvas\" />\n        <div className=\"hero-fade\" />\n        <div className=\"container hero-inner\">\n          <div className=\"eyebrow\">PULSAR</div>\n          <h1 className=\"hero-title\">\n            Own the drop. <span className=\"serif\">Unlock the art.</span>\n          </h1>\n          <p className=\"hero-lead\">\n            PULSAR lets African creators sell Seal-encrypted music, film and art on Walrus. Fans collect a pass on Sui and unlock the work forever.\n          </p>\n        </div>\n      </main>\n    </div>\n  );\n}\n\nReactDOM.createRoot(document.getElementById(\"root\")!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);\n",
+  "vite.config.ts": "import { defineConfig, loadEnv, type Plugin } from \"vite\";\nimport react from \"@vitejs/plugin-react\";\n\n/**\n * Serves `api/*.ts` Web-standard handlers in dev, the same way Vercel runs\n * them in production, so `npm run dev` is the whole stack.\n */\nfunction apiRoutes(): Plugin {\n  return {\n    name: \"pulsar-api-routes\",\n    configureServer(server) {\n      server.middlewares.use(async (req, res, next) => {\n        const match = req.url?.match(/^\\/api\\/([a-z-]+)(\\?.*)?$/);\n        if (!match) return next();\n        try {\n          const mod = await server.ssrLoadModule(`/api/${match[1]}.ts`);\n          const handler = mod[req.method ?? \"GET\"];\n          if (typeof handler !== \"function\") {\n            res.statusCode = 405;\n            return res.end();\n          }\n          const chunks: Buffer[] = [];\n          for await (const chunk of req) chunks.push(chunk as Buffer);\n          const body = Buffer.concat(chunks);\n          const response: Response = await handler(\n            new Request(`http://localhost${req.url}`, {\n              method: req.method,\n              headers: req.headers as Record<string, string>,\n              body: body.length ? body : undefined,\n            }),\n          );\n          res.statusCode = response.status;\n          response.headers.forEach((value, key) => res.setHeader(key, value));\n          res.end(Buffer.from(await response.arrayBuffer()));\n        } catch (error) {\n          next(error);\n        }\n      });\n    },\n  };\n}\n\nexport default defineConfig(({ mode }) => {\n  // Expose server-only secrets (ENOKI_PRIVATE_KEY) to the dev API routes.\n  Object.assign(process.env, loadEnv(mode, process.cwd(), \"\"));\n  return {\n    plugins: [react(), apiRoutes()],\n    resolve: {\n      dedupe: [\"react\", \"react-dom\"],\n    },\n    build: { target: \"es2022\", sourcemap: true },\n    test: { environment: \"node\", include: [\"src/**/*.test.ts\", \"api/**/*.test.ts\"] },\n  };\n});\n"
+ },
+ "text": "PULSAR TESTNET PULSAR Own the drop. Unlock the art. PULSAR lets African creators sell Seal-encrypted music, film and art on Walrus. Fans collect a pass on Sui and unlock the work forever.",
+ "elements": 17,
+ "wrote": 45,
+ "author": 3107,
+ "changed": [
+  "vite.config.ts"
+ ],
+ "tries": [
+  {
+   "try": 1,
+   "model": "gemini-3.5-flash",
+   "seconds": 146,
+   "files": [
+    "src/main.tsx"
+   ],
+   "elements": 0,
+   "result": "Warning: Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:\n1. You migh"
+  },
+  {
+   "try": 2,
+   "model": "gemini-3.8-flash",
+   "seconds": 40,
+   "files": [
+    "vite.config.ts"
+   ],
+   "elements": 17,
+   "result": "a screen"
+  },
+  {
+   "try": 3,
+   "model": "gemini-3.8-flash",
+   "seconds": 15,
+   "result": "said it was finished"
+  }
+ ]
+}
