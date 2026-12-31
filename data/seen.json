@@ -1,0 +1,98 @@
+{
+ "iq-2": {
+  "change": "A circular moon icon has appeared in the top right area above the Settings section.",
+  "same": false,
+  "model": "gemini-3.5-flash",
+  "before": "iq-1"
+ },
+ "pulsar-3": {
+  "change": "The website was redesigned with a new layout featuring blue glowing text for decentralized media minting protocol and two new action buttons.",
+  "same": false,
+  "model": "gemini-3.5-flash-lite",
+  "before": "pulsar-2"
+ },
+ "meal-3": {
+  "change": "The left sidebar has been hidden, enlarging the main content area and rearranging the four affinity cards into a two-by-two grid.",
+  "same": false,
+  "model": "gemini-3.5-flash-lite",
+  "before": "meal-2"
+ },
+ "meal-4": {
+  "change": "The two pictures are identical.",
+  "same": true,
+  "model": "gemini-3.5-flash-lite",
+  "before": "meal-3"
+ },
+ "reol-2": {
+  "change": "The entire website design changed completely from a simple Turborepo landing page to a fully styled green-themed REOL Nexus multi-service destination landing page.",
+  "same": false,
+  "model": "gemini-3.5-flash-lite",
+  "before": "reol-1"
+ },
+ "trackr-2": {
+  "change": "The sidebar now displays workout summary cards, while the map on the right has been replaced with a dark placeholder displaying 'API KEY REQUIRED'.",
+  "same": false,
+  "model": "gemini-3.5-flash",
+  "before": "trackr-1"
+ },
+ "filter-2": {
+  "change": "The interface switched from a light mode theme with a compact task list to a dark mode theme featuring a completely redesigned layout and navigation.",
+  "same": false,
+  "model": "gemini-3.5-flash",
+  "before": "filter-1"
+ },
+ "meal-2": {
+  "change": "The view changed from a mobile screen mockup to a full desktop web layout featuring a left-hand navigation sidebar.",
+  "same": false,
+  "model": "gemini-3.5-flash",
+  "before": "meal-1"
+ },
+ "mind-2": {
+  "change": "The website now displays top summary cards for average mood and logging streak, updated emoji designs, a welcome banner, and context tag options.",
+  "same": false,
+  "model": "gemini-3.5-flash-lite",
+  "before": "mind-1"
+ },
+ "aegis-1": {
+  "change": "The website redesigned its interface from a light-themed dashboard to a dark-mode landing page featuring large headline text.",
+  "same": false,
+  "model": "gemini-3.5-flash",
+  "before": "aegis-0"
+ },
+ "pulsar-5": {
+  "change": "The statistics at the bottom including drops launched, passes collected, and volume have disappeared in the second image.",
+  "same": false,
+  "model": "gemini-3.5-flash-lite",
+  "before": "pulsar-4"
+ },
+ "pulsar-4": {
+  "change": "The website underwent a complete redesign, featuring new branding with 'Own the drop' text, different navigation links, and a pulsar graphic on the right.",
+  "same": false,
+  "model": "gemini-3.5-flash-lite",
+  "before": "pulsar-3"
+ },
+ "iq-3": {
+  "change": "The website design completely changed from a simple form layout to an exam-paper style interface with green text and a letter-box grid.",
+  "same": false,
+  "model": "gemini-3.5-flash-lite",
+  "before": "iq-2"
+ },
+ "iq-4": {
+  "change": "The website's color scheme has changed from green and white to orange and black, and new navigation icons and text have been added to the header.",
+  "same": false,
+  "model": "gemini-3.1-flash-lite",
+  "before": "iq-3"
+ },
+ "trackr-3": {
+  "change": "The left sidebar now includes an \"ELITE\" tag by the logo and several new panels for Performance Dashboard, workout searching, GPS Mode, and Unlocked Achievements.",
+  "same": false,
+  "model": "gemini-3.6-flash",
+  "before": "trackr-2"
+ },
+ "pulsar-2": {
+  "change": "The purple glow background, gradient title text, and pill-shaped badges were replaced with a flat dark theme, white title text, and simplified stats layout.",
+  "same": false,
+  "model": "gemini-3.6-flash",
+  "before": "pulsar-1"
+ }
+}
