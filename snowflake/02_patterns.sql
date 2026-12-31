@@ -11,11 +11,11 @@ select * from DAYS match_recognize (
   define dark as contributions = 0
 ) order by nights desc;
 
--- 2. Comebacks: a power cut, then a burst that beats every one of the seven days before the cut.
+-- 2. Comebacks: a power cut, then at least two days in a row with ten contributions or more.
 create or replace view COMEBACKS as
 select * from DAYS match_recognize (
   order by day
-  measures first(dark.day) as went_dark, first(burst.day) as came_back, count(dark.*) as nights, sum(burst.contributions) as burst_size
+  measures first(dark.day) as went_dark, first(burst.day) as came_back, last(burst.day) as burst_ended, count(dark.*) as nights, count(burst.*) as burst_days, sum(burst.contributions) as burst_size
   one row per match after match skip past last row
   pattern (dark{3,} burst{2,})
   define dark as contributions = 0, burst as contributions >= 10
@@ -23,7 +23,7 @@ select * from DAYS match_recognize (
 
 -- 3. Invisible work: version after version whose opening picture is exactly the same.
 create or replace view INVISIBLE_WORK as
-select * from VERSIONS match_recognize (
+select * from (select * from VERSIONS where started) match_recognize (
   partition by project order by made_at
   measures first(sha) as from_sha, last(sha) as to_sha, count(same.*) as versions_nobody_saw, datediff('minute', first(made_at), last(made_at)) as minutes_spent
   one row per match after match skip past last row
