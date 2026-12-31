@@ -1,0 +1,8 @@
+// Pictures of the flat archive (reduced motion), a stop and the chat. node scripts/flat.cjs outdir WxH
+const {chromium}=require(process.env.HOME+'/portfolio-projects/trackr/node_modules/playwright');
+(async()=>{const [out,size]=process.argv.slice(2),[w,h]=size.split('x').map(Number);const b=await chromium.launch();const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce'});const p=await c.newPage();p.on('pageerror',e=>console.log('PAGEERROR',e.message));p.on('console',m=>m.type()==='error'&&console.log('console',m.text().slice(0,200)));
+await p.goto(process.env.URL||'http://127.0.0.1:4310/',{waitUntil:'load'});await p.waitForSelector('.card');await p.evaluate(()=>document.querySelectorAll('img').forEach(i=>i.loading='eager'));await p.waitForTimeout(1500);
+console.log(w,'overflow',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),'broken',await p.evaluate(()=>[...document.images].filter(i=>i.getAttribute('src')&&i.complete&&!i.naturalWidth).map(i=>i.src)));
+await p.screenshot({path:`${out}/flat-${w}.jpg`,fullPage:true,type:'jpeg',quality:72});
+await p.click('.card >> nth=3');await p.waitForTimeout(700);await p.screenshot({path:`${out}/stop-${w}.jpg`,type:'jpeg',quality:78});await p.click('#t-now');await p.waitForTimeout(400);await p.screenshot({path:`${out}/stop-now-${w}.jpg`,type:'jpeg',quality:78});
+await p.click('#s-ask');await p.waitForTimeout(900);for(const q of ['Which day was busiest?','What broke this year?']){await p.fill('#q',q);await p.keyboard.press('Enter');await p.waitForTimeout(700)}await p.screenshot({path:`${out}/chat-${w}.jpg`,type:'jpeg',quality:78});await b.close()})()
