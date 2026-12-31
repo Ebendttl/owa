@@ -1,0 +1,137 @@
+{
+ "trackr": {
+  "name": "TrackR",
+  "what": "A private workout tracker: tap the map where you ran and it keeps the distance, pace and time on your own device.",
+  "stack": "Plain JavaScript and Leaflet at first, then Next.js",
+  "repo": "https://github.com/Ebendttl/trackr",
+  "live": "https://trackrie.vercel.app/",
+  "credit": "It began in 2024 as shared work with Micheal."
+ },
+ "iq-gen": {
+  "name": "IQ Gen",
+  "what": "Writes interview questions for a job, then tests them: simulated candidates answer, a blind marker scores, and the weakest questions drop out.",
+  "stack": "Next.js, Gemini, Three.js",
+  "repo": "https://github.com/Ebendttl/iq-gen",
+  "live": "https://iq-gen.vercel.app",
+  "note": "The published final result: one job of three passed the test."
+ },
+ "pulsar": {
+  "name": "PULSAR",
+  "what": "A place where musicians, filmmakers and artists sell work straight to fans on Sui. The work stays encrypted until you hold a pass.",
+  "stack": "React, Vite, Sui Move, Seal, Walrus",
+  "repo": "https://github.com/Ebendttl/PULSAR",
+  "live": "https://pulsardrops.vercel.app/"
+ },
+ "mealmagic": {
+  "name": "Mealmagic",
+  "what": "A cooking companion that tracks your pantry and builds recipes around flavour matches.",
+  "stack": "Vite and JavaScript",
+  "repo": "https://github.com/Ebendttl/mealmagic",
+  "live": "https://mealmagic-ai.netlify.app/"
+ },
+ "askpay": {
+  "name": "AskPay",
+  "what": "An AI assistant you pay per question, made for the MiniPay wallet on Celo.",
+  "stack": "Next.js, Solidity, Viem, Celo",
+  "repo": "https://github.com/Ebendttl/AskPay",
+  "live": "https://ask-pay.vercel.app"
+ },
+ "payflow": {
+  "name": "PayFlow",
+  "what": "Streams payments and holds money in milestone-based escrow on Stellar, for payroll, grants and contractors.",
+  "stack": "Next.js, Soroban, Stellar",
+  "repo": "https://github.com/Ebendttl/payflow-protocol",
+  "live": "https://payflow-protocol-web.vercel.app"
+ },
+ "reol-nexus": {
+  "name": "REOL Nexus",
+  "what": "A public website and a private finance dashboard for a business that runs an event centre, an eatery and a laundry.",
+  "stack": "Next.js monorepo, Supabase",
+  "repo": "https://github.com/Ebendttl/reol-nexus",
+  "live": "https://reol-global.vercel.app/"
+ },
+ "filterflow": {
+  "name": "FilterFlow",
+  "what": "A task workspace for product teams, with fast filters, several views and keyboard control.",
+  "stack": "React and Vite",
+  "repo": "https://github.com/Ebendttl/FilterFlow",
+  "live": "https://filterflow.onrender.com/"
+ },
+ "lumino": {
+  "name": "Lumino",
+  "what": "Website analytics without cookies.",
+  "stack": "Next.js, PostgreSQL, Redis",
+  "repo": "https://github.com/Ebendttl/Lumino",
+  "live": "https://lumino-dashboard.onrender.com/"
+ },
+ "stacks-aegis": {
+  "name": "Stacks Aegis",
+  "what": "Watches for trouble around bitcoin held on Stacks and helps people get out of risky positions.",
+  "stack": "React, Vite, Clarity",
+  "repo": "https://github.com/Ebendttl/Stacks-Aegis",
+  "live": "https://stacks-aegis.vercel.app"
+ },
+ "chain-reaction": {
+  "name": "ChainReaction",
+  "what": "A control deck for a small desk robot, or its 3D stand-in, driven by voice.",
+  "stack": "HTML, JavaScript, 0G",
+  "repo": "https://github.com/Ebendttl/chain-reaction",
+  "live": "https://reachy-0g.vercel.app"
+ },
+ "json-server": {
+  "name": "JSON Server Field Guide",
+  "what": "An unofficial guide to JSON Server where every claim is checked against recorded requests from a real server.",
+  "stack": "Next.js, MDX",
+  "repo": "https://github.com/Ebendttl/json-server-field-guide",
+  "live": "https://json-server-field-guide.vercel.app/"
+ },
+ "unspoken": {
+  "name": "Unspoken",
+  "what": "A desktop app that reads a few signals from your camera and tells your AI assistant how you seem, in plain words.",
+  "stack": "Electron, Presage SmartSpectra, MCP",
+  "repo": "https://github.com/Ebendttl/unspoken",
+  "live": "https://unspoken-mcp.vercel.app"
+ },
+ "flow": {
+  "name": "Flow",
+  "what": "A phone app for planning and deep work that keeps working with no connection.",
+  "stack": "React Native, Expo, SQLite, Supabase",
+  "repo": "https://github.com/Imisi-Hub/flow_mobile_app-source",
+  "live": "https://ebendttl-flow.expo.app/"
+ },
+ "mindpulse": {
+  "name": "MindPulse",
+  "what": "A mood diary: log how you feel, tag what caused it and see the pattern over time.",
+  "stack": "Next.js and Chart.js",
+  "repo": "https://github.com/Ebendttl/MindPulse",
+  "live": "https://mind-pulse-taupe.vercel.app"
+ },
+ "iroko-court": {
+  "name": "Iroko Court",
+  "what": "A website and a management portal for a hospitality and retail business.",
+  "stack": "Next.js monorepo, Supabase",
+  "repo": "https://github.com/Ebendttl/iroko-court",
+  "live": "https://iroko-court.vercel.app/"
+ },
+ "cortexcanvas": {
+  "name": "CortexCanvas",
+  "what": "A notes workspace where you can ask your own documents questions.",
+  "stack": "Next.js, Tiptap, PostgreSQL",
+  "repo": "https://github.com/Ebendttl/CortexCanvas",
+  "live": "https://cortex-canvas.onrender.com/"
+ },
+ "omnishell": {
+  "name": "OmniShell Studio",
+  "what": "A coding workspace in the browser with a shell, a code runner and an AI partner.",
+  "stack": "Next.js and Gemini",
+  "repo": "https://github.com/Ebendttl/omnishell-studio",
+  "live": ""
+ },
+ "oja-barrow": {
+  "name": "Oja Barrow",
+  "what": "A marketplace built around the way people haggle in a Lagos market. Oja is Yoruba for market.",
+  "stack": "Next.js monorepo, Supabase, PostgreSQL",
+  "repo": "https://github.com/Ebendttl/oja-barrow",
+  "live": ""
+ }
+}

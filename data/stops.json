@@ -1,0 +1,251 @@
+[
+ {
+  "id": "iq-1",
+  "proj": "iq-gen",
+  "sha": "2bf1b2e2",
+  "title": "IQ Gen is one page and a button",
+  "caption": "The first IQ Gen asks for a job title and sends it to Gemini. You had to bring your own key."
+ },
+ {
+  "id": "pulsar-1",
+  "proj": "pulsar",
+  "sha": "b2c5ab5",
+  "title": "PULSAR opens in purple",
+  "caption": "An upload form with a planet on it, ten minutes after the first app code. It minted one collection of 31 pictures."
+ },
+ {
+  "id": "iq-2",
+  "proj": "iq-gen",
+  "sha": "23030b4f",
+  "title": "IQ Gen stops asking for keys",
+  "caption": "A server now holds the key, so visitors no longer need one. It looks almost the same, and then it rests for seven months."
+ },
+ {
+  "id": "trackr-1",
+  "proj": "trackr",
+  "sha": "a319027",
+  "deployed": "2026-05-31T02:42:14Z",
+  "dead": "trackr-cdsva5hbm-ebendttls-projects.vercel.app",
+  "title": "TrackR goes online at last",
+  "caption": "A map, a pin and an empty black panel. The code was from March; this was the first time it had an address."
+ },
+ {
+  "id": "trackr-2",
+  "proj": "trackr",
+  "sha": "ba95e03",
+  "dead": "trackr-jfqf91xzf-ebendttls-projects.vercel.app",
+  "title": "TrackR turns dark six minutes later",
+  "caption": "New colours and running totals. The map company has locked its tiles since, so the rebuilt page says API KEY REQUIRED."
+ },
+ {
+  "id": "trackr-3",
+  "proj": "trackr",
+  "sha": "7721abf",
+  "dead": "trackr-di762n5hs-ebendttls-projects.vercel.app",
+  "title": "TrackR calls itself Elite",
+  "caption": "Half an hour on: search, sorting, charts and route drawing. It was a quarter past four in the morning."
+ },
+ {
+  "id": "meal-1",
+  "proj": "mealmagic",
+  "sha": "b033f61",
+  "title": "Mealmagic starts as a drawing of a phone",
+  "caption": "The whole app sits inside a phone frame in the middle of the screen."
+ },
+ {
+  "id": "meal-2",
+  "proj": "mealmagic",
+  "sha": "fe8f7dc",
+  "title": "Mealmagic climbs out of the phone",
+  "caption": "Fifty-six minutes later the frame is gone and it is a website with a sidebar."
+ },
+ {
+  "id": "payflow-1",
+  "proj": "payflow",
+  "saved": "payflow-home.png",
+  "at": "2026-06-19",
+  "title": "PayFlow opens its doors",
+  "caption": "The front page, in a picture I saved the week it launched."
+ },
+ {
+  "id": "pulsar-2",
+  "proj": "pulsar",
+  "sha": "b07c6ac",
+  "title": "PULSAR loses its colour",
+  "caption": "A month on, the purple is gone and the same form sits on near-black."
+ },
+ {
+  "id": "pulsar-3",
+  "proj": "pulsar",
+  "sha": "79433a2",
+  "title": "PULSAR tries on blue",
+  "caption": "Two hours after going grey it is all glass and gradients, and calls itself a Decentralized Media Minting Protocol."
+ },
+ {
+  "id": "meal-3",
+  "proj": "mealmagic",
+  "sha": "95abb14",
+  "title": "Mealmagic gets dressed",
+  "caption": "White cards, a warm gradient and bigger type. The question on the screen never changed."
+ },
+ {
+  "id": "meal-4",
+  "proj": "mealmagic",
+  "sha": "d80bb3c",
+  "title": "An hour of work you cannot see",
+  "caption": "I rebuilt six later versions from that afternoon, with an oracle and a cooking mode. The first screen did not move by one pixel."
+ },
+ {
+  "id": "lumino-1",
+  "proj": "lumino",
+  "saved": "lumino-1.png",
+  "at": "2026-06-23",
+  "title": "Lumino counts visits without cookies",
+  "caption": "The front page, in a picture I saved in June."
+ },
+ {
+  "id": "chain-1",
+  "proj": "chain-reaction",
+  "sha": "31ae8f4",
+  "title": "ChainReaction wants four keys",
+  "caption": "The control deck for a desk robot opens on a form. Below it is the way in for everyone else: a sandbox."
+ },
+ {
+  "id": "askpay-1",
+  "proj": "askpay",
+  "saved": "askpay-dashboard.png",
+  "at": "2026-07-16",
+  "title": "AskPay goes online 140 times",
+  "caption": "The dashboard, in a picture I saved that day. AskPay went online 140 times between July and August, and 137 of those addresses are gone."
+ },
+ {
+  "id": "pulsar-4",
+  "proj": "pulsar",
+  "sha": "6ea2ff6",
+  "title": "PULSAR wakes up as something else",
+  "caption": "For 79 days it had no way to start. When it did, the purple form had become a stage for artists."
+ },
+ {
+  "id": "json-1",
+  "proj": "json-server",
+  "saved": "json-server-field-guide-1.png",
+  "at": "2026-11-05",
+  "title": "A guide that checks itself",
+  "caption": "Every claim in the JSON Server Field Guide is tested against a real server."
+ },
+ {
+  "id": "pulsar-5",
+  "proj": "pulsar",
+  "sha": "361e901",
+  "title": "PULSAR adds its last pieces",
+  "caption": "The front page barely moves now. The work has gone underneath, into payments and previews."
+ },
+ {
+  "id": "iq-3",
+  "proj": "iq-gen",
+  "sha": "0dbf7b7f",
+  "title": "IQ Gen comes back as an answer sheet",
+  "caption": "After seven months it returns in green, laid out like an exam paper."
+ },
+ {
+  "id": "iq-4",
+  "proj": "iq-gen",
+  "sha": "4131ae7e",
+  "title": "Three hours later, IQ Gen shouts",
+  "caption": "The quiet green sheet is now orange from edge to edge. Same day, same words."
+ },
+ {
+  "id": "unspoken-1",
+  "proj": "unspoken",
+  "saved": "unspoken-simulated-person.webp",
+  "at": "2026-12-29",
+  "title": "Unspoken listens with its eyes",
+  "caption": "The browser version runs with a simulated person, so you can try it without a camera."
+ },
+ {
+  "id": "filter-1",
+  "proj": "filterflow",
+  "sha": "391ed4d",
+  "title": "FilterFlow arrives tidy and white",
+  "caption": "A task list with everything in its place. Alex Johnson, the user in the corner, is made up."
+ },
+ {
+  "id": "filter-2",
+  "proj": "filterflow",
+  "sha": "01c679b",
+  "title": "Two days later, FilterFlow lives in the dark",
+  "caption": "New colours, bigger rows and photographs of the team. The filters are the one thing that stayed."
+ },
+ {
+  "id": "reol-1",
+  "proj": "reol-nexus",
+  "sha": "949ba95",
+  "title": "REOL Nexus is still the starter kit",
+  "caption": "One minute to five in the morning. The page still says Get started by editing."
+ },
+ {
+  "id": "reol-2",
+  "proj": "reol-nexus",
+  "sha": "a4d88b8",
+  "title": "Eighty-one minutes later, REOL is open",
+  "caption": "It has a name, a green, a gold and three businesses to introduce. The starter kit is gone."
+ },
+ {
+  "id": "mind-1",
+  "proj": "mindpulse",
+  "sha": "824f593",
+  "title": "MindPulse asks how you feel",
+  "caption": "Six faces, a box for your thoughts and an empty chart. It was built in one night, on 5 July."
+ },
+ {
+  "id": "mind-2",
+  "proj": "mindpulse",
+  "sha": "af69927",
+  "title": "MindPulse starts keeping count",
+  "caption": "Twenty-three minutes later it has an average, a streak and somewhere to say what caused the mood."
+ },
+ {
+  "id": "payflow-2",
+  "proj": "payflow",
+  "sha": "c15499e",
+  "title": "PayFlow learns to say hello",
+  "caption": "A guided tour now meets you at the door and covers the front page until you answer it."
+ },
+ {
+  "id": "oja-1",
+  "proj": "oja-barrow",
+  "sha": "6fe25b1c",
+  "title": "Oja Barrow holds a market day",
+  "caption": "A bazaar with stalls, flash sales and room to haggle. Twenty minutes earlier it was an empty starter page."
+ },
+ {
+  "id": "iroko-1",
+  "proj": "iroko-court",
+  "sha": "47c25f55",
+  "title": "Iroko Court opens in green and gold",
+  "caption": "One address for a hall, a table and a press. An earlier version would not start, because two pages claimed the same address."
+ },
+ {
+  "id": "aegis-0",
+  "proj": "stacks-aegis",
+  "sha": "f5214f4",
+  "title": "Stacks Aegis opens a mission control",
+  "caption": "Thick borders, one big score and a red box. The box is telling the truth: the test contract it calls no longer exists."
+ },
+ {
+  "id": "aegis-1",
+  "proj": "stacks-aegis",
+  "sha": "28d62d8",
+  "title": "Stacks Aegis says bitcoin never sleeps",
+  "caption": "Three months on it has turned black and gold, and found something to say before it asks for your wallet."
+ },
+ {
+  "id": "askpay-0",
+  "proj": "askpay",
+  "sha": "a5ed70ec",
+  "deployed": "2026-07-16T04:16:20Z",
+  "dead": "ask-5vjlcwlrd-ebendttls-projects.vercel.app",
+  "title": "AskPay gets its first address",
+  "caption": "It went live at a quarter past five in the morning, with a short tour to explain itself. That address is dead, and this is the same code running again."
+ }
+]
