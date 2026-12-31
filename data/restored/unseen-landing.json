@@ -1,0 +1,41 @@
+{
+ "id": "unseen-landing",
+ "proj": "pulsar",
+ "sha": "ce3077d",
+ "at": "2026-10-15T10:50:38+01:00",
+ "msg": "feat(app): landing page with live protocol stats and explore with filters",
+ "before": "11:10:01 PM [vite] Pre-transform error: Failed to load url /src/main.tsx (resolved id: /src/main.tsx). Does the file exist?",
+ "diagnosis": "The application entry point was missing and the configuration attempted to import an uncommitted deployment record.",
+ "why": "Added the missing application entry point mounting React, TanStack Query, DAppKit, ToastProvider, React Router with the author's Layout, Home and Explore pages and global stylesheets, and removed the unresolvable deployment JSON import from config.",
+ "files": {
+  "src/lib/config.ts": "// Network, contract and storage configuration.\n//\n// Contract IDs default to the committed testnet deployment so the app runs\n// with zero setup; VITE_* env vars override them for other deployments.\nconst env: Record<string, string | undefined> =\n  (import.meta as { env?: Record<string, string | undefined> }).env ?? process.env;\n\nexport type Network = \"testnet\" | \"mainnet\";\n\nexport const NETWORK = (env.VITE_SUI_NETWORK ?? \"testnet\") as Network;\n\nexport const CONTRACT = {\n  packageId: env.VITE_PACKAGE_ID ?? \"\",\n  protocolId: env.VITE_PROTOCOL_ID ?? \"\",\n  transferPolicyId: env.VITE_TRANSFER_POLICY_ID ?? \"\",\n} as const;\n\nexport const CLOCK_ID = \"0x6\";\n\nexport const TYPES = {\n  drop: `${CONTRACT.packageId}::drop::Drop`,\n  pass: `${CONTRACT.packageId}::drop::Pass`,\n  creatorCap: `${CONTRACT.packageId}::drop::CreatorCap`,\n  dropCreated: `${CONTRACT.packageId}::drop::DropCreated`,\n  passMinted: `${CONTRACT.packageId}::drop::PassMinted`,\n} as const;\n\nexport const RPC = {\n  grpc: env.VITE_SUI_GRPC_URL ?? `https://fullnode.${NETWORK}.sui.io:443`,\n  graphql: env.VITE_SUI_GRAPHQL_URL ?? `https://graphql.${NETWORK}.sui.io/graphql`,\n} as const;\n\n// Walrus: uploads fail over across independent community publishers, so a\n// single operator running out of WAL (as Mysten's public one has) never\n// blocks a creator.\nexport const WALRUS = {\n  aggregator: env.VITE_WALRUS_AGGREGATOR ?? \"https://aggregator.walrus-testnet.walrus.space\",\n  publishers: (\n    env.VITE_WALRUS_PUBLISHERS ??\n    [\n      \"https://walrus-testnet-publisher.stakely.io\",\n      \"https://walrus-testnet-publisher.nodes.guru\",\n      \"https://sui-walrus-testnet-publisher.bwarelabs.com\",\n      \"https://walrus-testnet-publisher.redundex.com\",\n      \"https://wal-publisher-testnet.staketab.org\",\n      \"https://walrus-testnet-publisher.chainbase.online\",\n      \"https://testnet-publisher.walrus.graphyte.dev\",\n      \"https://publisher.walrus-testnet.walrus.space\",\n    ].join(\",\")\n  )\n    .split(\",\")\n    .map((url) => url.trim())\n    .filter(Boolean),\n  epochs: Number(env.VITE_WALRUS_EPOCHS ?? 50),\n  maxBytes: 10 * 1024 * 1024,\n} as const;\n\n// Seal: Mysten's open-mode testnet key servers (verified on chain), 2-of-2.\nexport const SEAL = {\n  servers: (\n    env.VITE_SEAL_SERVERS ??\n    \"0x73d05d62c18d9374e3ea529e8e0ed6161da1a141a94d3f76ae3fe4e99356db75,0xf5d14a81a982144ae441cd7d64b09027f116a468bd36e7eca494f750591623c8\"\n  )\n    .split(\",\")\n    .map((objectId) => ({ objectId: objectId.trim(), weight: 1 })),\n  threshold: Number(env.VITE_SEAL_THRESHOLD ?? 2),\n  sessionTtlMin: 30,\n} as const;\n\nexport const ENOKI = {\n  apiKey: env.VITE_ENOKI_API_KEY ?? \"\",\n  googleClientId: env.VITE_GOOGLE_CLIENT_ID ?? \"\",\n} as const;\n\nexport const ZK_LOGIN_ENABLED = Boolean(ENOKI.apiKey && ENOKI.googleClientId);\n\nexport const EXPLORER = `https://suiscan.xyz/${NETWORK}`;\n\nexport const CATEGORIES = [\"Music\", \"Film\", \"Art\", \"Photography\", \"Writing\", \"Other\"] as const;\nexport type Category = (typeof CATEGORIES)[number];\n",
+  "src/main.tsx": "import { DAppKitProvider } from \"@mysten/dapp-kit-react\";\nimport { QueryClient, QueryClientProvider } from \"@tanstack/react-query\";\nimport { StrictMode } from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport { BrowserRouter, Route, Routes } from \"react-router-dom\";\nimport { dAppKit } from \"./app/dapp-kit.ts\";\nimport { Layout } from \"./components/Layout.tsx\";\nimport { ToastProvider } from \"./components/Toast.tsx\";\nimport { Explore } from \"./pages/Explore.tsx\";\nimport { Home } from \"./pages/Home.tsx\";\nimport \"./styles/global.css\";\nimport \"./styles/pages.css\";\n\nconst queryClient = new QueryClient();\n\ncreateRoot(document.getElementById(\"root\")!).render(\n  <StrictMode>\n    <QueryClientProvider client={queryClient}>\n      <DAppKitProvider dAppKit={dAppKit}>\n        <ToastProvider>\n          <BrowserRouter>\n            <Routes>\n              <Route element={<Layout />}>\n                <Route path=\"/\" element={<Home />} />\n                <Route path=\"/explore\" element={<Explore />} />\n                <Route path=\"*\" element={<Home />} />\n              </Route>\n            </Routes>\n          </BrowserRouter>\n        </ToastProvider>\n      </DAppKitProvider>\n    </QueryClientProvider>\n  </StrictMode>,\n);\n"
+ },
+ "text": "PULSAR Explore Launch Vault Studio SUI TESTNET Sign in CREATOR DROPS ON SUI · MADE IN LAGOS Own the drop. Unlock the art. Musicians, filmmakers and artists sell their work straight to fans. Every release is encrypted with Seal and stored on Walrus. Only people holding the pass on Sui can open it. Ex",
+ "elements": 185,
+ "wrote": 35,
+ "author": 4548,
+ "changed": [
+  "src/lib/config.ts"
+ ],
+ "tries": [
+  {
+   "try": 1,
+   "model": "gemini-3.8-flash",
+   "seconds": 119,
+   "saw": "The application entry point was missing and the configuration attempted to import an uncommitted deployment record.",
+   "files": [
+    "src/lib/config.ts",
+    "src/main.tsx"
+   ],
+   "elements": 185,
+   "result": "a screen"
+  },
+  {
+   "try": 2,
+   "model": "gemini-3.8-flash",
+   "seconds": 65,
+   "result": "said it was finished"
+  }
+ ]
+}
