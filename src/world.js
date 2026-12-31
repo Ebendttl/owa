@@ -174,9 +174,11 @@ export function createWorld(canvas, data, { quality = 'high', still = false } = 
   const composer = quality === 'high' ? new EffectComposer(renderer, new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType, samples: strong ? 4 : 0 })) : null; let bloom;
   if (composer) { composer.addPass(new RenderPass(scene, camera)); bloom = new UnrealBloomPass(new T.Vector2(256, 256), .5, .55, .82); composer.addPass(bloom); composer.addPass(new OutputPass()); }
 
-  let W = 1, H = 1; function size() { W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); if (composer) { composer.setPixelRatio(dpr); composer.setSize(W, H); } camera.aspect = W / H; camera.fov = W < H ? 60 : 44; camera.updateProjectionMatrix(); const wide = 2 * Math.tan(camera.fov * Math.PI / 360) * 38 * camera.aspect, k = Math.min(1, wide * (W < H ? 1.22 : .98) / 40); letters.scale.setScalar(k); name.position.y = W < H ? 5.4 : 3.4; }
+  let W = 1, H = 1;
+  // The letters sit in the middle on a tall screen. On a short one they move right, clear of the words beside them.
+  function placeName() { const v = W < H, wide = 2 * Math.tan(camera.fov * Math.PI / 360) * 41.5 * W / H, pad = Math.max(Math.min(56, Math.max(16, W * .04)), (W - 1320) / 2), beside = !v && H < 800, from = (pad + 480) / W, room = beside ? (.975 - from) * wide : wide * (v ? 1.12 : .9), k = Math.min(1, room / 40), shift = beside ? (from + 20 * k / wide - .5) * wide : .6; letters.scale.setScalar(k); const q = at(v ? -.2 : -3.2 + shift, -27.5, 0); name.position.set(q.x, v ? 5.4 : 3.4, q.z); name.rotation.y = route.heading(-3) + Math.PI / 2; }
+  function size() { W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); if (composer) { composer.setPixelRatio(dpr); composer.setSize(W, H); } camera.aspect = W / H; camera.fov = W < H ? 60 : 44; camera.updateProjectionMatrix(); placeName(); }
   size();
-  { const v = W < H, q = at(v ? -.2 : -2.6, -27.5, 0); name.position.x = q.x; name.position.z = q.z; name.rotation.y = route.heading(-3) + Math.PI / 2; }
 
   const state = { s: 0, goal: 0, focus: -1, k: 0, speed: 0, time: 0, look: new T.Vector3(), px: 0, py: 0, first: true };
   const cam = new T.Vector3(), tgt = new T.Vector3(), a = new T.Vector3(), b2 = new T.Vector3();
