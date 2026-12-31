@@ -59,7 +59,7 @@ export function rideTo(i, then = true) {
   const y = yFor(route.at[i] - 13), far = Math.abs(y - scrollY); riding?.kill(); sound?.horn();
   riding = gsap.to(window, { scrollTo: { y, autoKill: true }, duration: clamp(.5 + far / 5200, .5, 3.6), ease: far > 3000 ? 'power3.inOut' : 'power2.inOut', onComplete: () => { world.focus(i); if (!then) return; const t0 = performance.now(), wait = () => { if (world.state.focus !== i) return gsap.ticker.remove(wait); if (world.settled(i) || performance.now() - t0 > 3200) { gsap.ticker.remove(wait); show(i, world.rect(i)); } }; gsap.ticker.add(wait); } });
 }
-$('start').onclick = () => gsap.to(window, { scrollTo: yFor(150), duration: 3, ease: 'power2.inOut' });
+$('start').onclick = () => { riding?.kill(); riding = gsap.to(window, { scrollTo: { y: yFor(150), autoKill: true }, duration: 3, ease: 'power2.inOut' }); };
 $('owa').onclick = () => { if (current >= 0) rideTo(current); };
 $('seek').oninput = e => { riding?.kill(); world?.focus(-1); scrollTo({ top: yFor(e.target.value / 1000 * route.length), behavior: 'instant' }); };
 canvas.onpointermove = e => { if (!world) return; world.state.px = (e.clientX / innerWidth - .5) * 2; world.state.py = -(e.clientY / innerHeight - .5) * 2; canvas.classList.toggle('hot', !!world.hit(e.clientX, e.clientY)); };
@@ -137,7 +137,7 @@ buildUndrop(data, () => sound?.horn());
     bus.style.transform = `translateX(${Math.max(46, Math.min(w - 46, x(at)))}px)`; };
   const pick = d => { at = d; range.value = d; $('f-day').textContent = dayName(d); $('f-did').textContent = days[d] ? plural(days[d], 'contribution') : 'No contributions, so the light is off'; range.setAttribute('aria-valuetext', `${dayName(d)}, ${plural(days[d], 'contribution')}`); draw(); };
   range.oninput = () => pick(+range.value); range.onpointermove = e => { if (e.pointerType === 'mouse') { const b = range.getBoundingClientRect(); pick(Math.round(clamp((e.clientX - b.left - 5) / (b.width - 10)) * 364)); } };
-  $('f-ride').onclick = () => { if (world) { world.focus(-1); gsap.to(window, { scrollTo: yFor(route.dayPos(at) + 4), duration: 2.4, ease: 'power3.inOut' }); } else show(stops.map((s, i) => [Math.abs(s.day - at), i]).sort((a, b) => a[0] - b[0])[0][1]); };
+  $('f-ride').onclick = () => { if (world) { riding?.kill(); world.focus(-1); riding = gsap.to(window, { scrollTo: { y: yFor(route.dayPos(at) + 4), autoKill: true }, duration: 2.4, ease: 'power3.inOut' }); } else show(stops.map((s, i) => [Math.abs(s.day - at), i]).sort((a, b) => a[0] - b[0])[0][1]); };
   pick(at); document.fonts.ready.then(draw); new ResizeObserver(draw).observe($('f-canvas')); $('f-ask').onclick = () => openChat();
 }
 setupChat(data, i => { if (world) { rideTo(i); } else show(i); });
