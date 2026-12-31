@@ -4,6 +4,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { makeDanfo } from './danfo.js';
+import { live } from './people.js';
 import { makeRoute } from './route.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -169,7 +170,7 @@ export function createWorld(canvas, data, { quality = 'high', still = false } = 
   const bus = makeDanfo(), rig = new T.Group(); rig.add(bus); scene.add(rig); bus.rotation.y = Math.PI;
   const beam = new T.Mesh(new T.PlaneGeometry(9, 22).rotateX(-Math.PI / 2), addMat(0xffe2a6, .5)); beam.position.set(0, .05, -11.5); rig.add(beam);
   const shade = new T.Mesh(new T.PlaneGeometry(3.6, 6.6).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: glow, color: 0x000000, transparent: true, opacity: .62, depthWrite: false })); shade.position.y = .025; rig.add(shade);
-  const cabin = new T.PointLight(0xffa84a, 6, 10, 1.7); cabin.position.set(2.7, 1.5, 1.2); rig.add(cabin);
+  const cabin = new T.PointLight(0xffa84a, 6, 10, 1.7); cabin.position.set(0, 1.92, .1); rig.add(cabin);
 
   const composer = quality === 'high' ? new EffectComposer(renderer, new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType, samples: strong ? 4 : 0 })) : null; let bloom;
   if (composer) { composer.addPass(new RenderPass(scene, camera)); bloom = new UnrealBloomPass(new T.Vector2(256, 256), .5, .55, .82); composer.addPass(bloom); composer.addPass(new OutputPass()); }
@@ -185,14 +186,14 @@ export function createWorld(canvas, data, { quality = 'high', still = false } = 
   function applySky(v) { let i = 0; while (i < SKY.length - 2 && v > SKY[i + 1].k) i++; const p = SKY[i], q = SKY[i + 1], t = clamp((v - p.k) / (q.k - p.k)), o = {}; PALETTE.forEach(c => o[c] = p[c].clone().lerp(q[c], t)); const n = 1 - ease(clamp((v - .1) / .34));
     skyU.top.value.copy(o.top); skyU.mid.value.copy(o.mid); skyU.low.value.copy(o.low); skyU.sun.value.copy(o.sun); seaU.sea.value.copy(o.sea); seaU.fogC.value.copy(o.fog); scene.fog.color.copy(o.fog); skyU.night.value = n; seaU.lit.value = 1 - n * .7;
     const hd = route.heading(state.s), sy = mix(p.sunY, q.sunY, t); skyU.dir.value.set(Math.sin(-hd) * 1 + .34, sy, -1).normalize(); hemi.intensity = mix(p.amb, q.amb, t); hemi.color.copy(o.mid).lerp(new T.Color(1, 1, 1), .35); hemi.groundColor.copy(o.sea).lerp(o.low, .3); sun.intensity = mix(p.dir, q.dir, t); sun.color.copy(o.sun).lerp(new T.Color(1, 1, 1), .25);
-    poolMat.opacity = .08 + n * .44; haloMat.opacity = .14 + n * .56; beam.material.opacity = .05 + n * .42; lantern.opacity = .1 + n * .8; cabin.intensity = n * 5; bus.userData.glass.emissiveIntensity = .03 + n * n * .85; goneMat.emissiveIntensity = .06 + n * .16; if (bloom) { bloom.strength = .16 + n * .5; } return n; }
+    poolMat.opacity = .08 + n * .44; haloMat.opacity = .14 + n * .56; beam.material.opacity = .05 + n * .42; lantern.opacity = .1 + n * .8; cabin.intensity = .55 + n * 2.6; bus.userData.glass.emissiveIntensity = n * n * .1; goneMat.emissiveIntensity = .06 + n * .16; if (bloom) { bloom.strength = .16 + n * .5; } return n; }
 
   function frame(dt) {
     upload();
     state.time += dt; skyU.time.value = state.time; const prev = state.s; state.s += (state.goal - state.s) * (state.first ? 1 : 1 - Math.exp(-dt * 4.6)); state.speed = dt ? mix(state.speed, (state.s - prev) / dt, .2) : 0;
     const s = state.s, n = applySky(lightAt(s)), hd = route.heading(s);
     rig.position.copy(at(s, 2.6)); rig.rotation.set(0, hd, 0); const mv = clamp(Math.abs(state.speed) / 60); bus.position.y = Math.sin(state.time * 21) * .008 * (still ? 0 : .4 + mv); bus.rotation.z = Math.sin(state.time * 2.3) * .006 * mv; bus.rotation.x = -clamp(state.speed / 900, -.03, .03);
-    bus.userData.wheels.forEach(w => { w.rotation.x += (s - prev) / .4; }); bus.userData.wave.rotation.z = still ? .8 : Math.sin(state.time * 3.6) * .3 + .75;
+    bus.userData.wheels.forEach(w => { w.rotation.x += (s - prev) / .4; }); for (const p of bus.userData.people) live(p, state.time, p === bus.userData.man ? 0 : bus.rotation.z * 2, still);
     sky.position.set(rig.position.x, 0, rig.position.z); sea.position.x = rig.position.x; sea.position.z = rig.position.z;
     name.visible = state.s < 260; fill.target.position.copy(rig.position); fill.position.copy(camera.position).add(a.set(0, 5, 0)); fill.intensity = mix(.25, 1.9, 1 - ease(clamp(s / 110))) + n * .6; sun.target.position.copy(rig.position); sun.position.copy(rig.position).addScaledVector(skyU.dir.value.clone().setY(Math.max(.34, skyU.dir.value.y + .25)).normalize(), 40).add(a.set(12, 6, 26));
     // camera: beside the bus at the start, behind it on the road, square to a billboard at a stop
