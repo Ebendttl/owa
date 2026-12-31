@@ -14,7 +14,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const data = await fetch('/data/archive.json').then(r => r.json());
 const { stops, days, projects } = data, route = makeRoute(stops), PX = 2.5;
 $('n-gone').textContent = data.totals.gone; $('n-all').textContent = data.totals.all;
-buildDepot(); buildPairs(); buildFindings();
+buildDepot(); buildPairs(); buildRhythm(); buildFindings();
 
 // ---------- the ride ----------
 let world = null, current = -1, open = -1, riding = null, sound = null;
@@ -102,6 +102,21 @@ function buildPairs() {
   for (const id of data.compared) { const i = stops.findIndex(s => s.id === id), s = stops[i], b = stops.find(x => x.id === s.before); const el = document.createElement('article'); el.className = 'pair';
     el.innerHTML = '<button class="two"><span><img loading="lazy" alt="" width="768" height="480"></span><span><img loading="lazy" alt="" width="768" height="480"></span></button><div><h3></h3><dl><div><dt>My commit said</dt><dd class="said"></dd></div><div><dt>Gemini saw</dt><dd class="saw"></dd></div></dl></div>';
     const [x, y] = el.querySelectorAll('img'); x.src = b.thumb; y.src = s.thumb; el.querySelector('h3').textContent = `${s.name}, ${b.when} to ${s.when.split(', ').at(-1)}`; el.querySelector('.said').textContent = s.msg; el.querySelector('.saw').textContent = s.seen; const go = el.querySelector('button'); go.setAttribute('aria-label', `Open ${s.title}`); go.onclick = () => show(i); $('pairs').append(el); }
+}
+function buildRhythm() {
+  const P = data.patterns; if (!P) { $('rhythm').hidden = true; return; }
+  const long = [...P.cuts].sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]))[0], back = P.comebacks[0], run = P.unseen[0], len = ([a, b]) => b - a + 1;
+  const shapes = [['dark{3,}', `${P.cuts.length} power cuts`, `Three or more days with nothing made in public. The longest lasted ${len(long)} days, from ${dayName(long[0])} to ${dayName(long[1])}.`]];
+  if (back) shapes.push(['dark{3,} burst{2,}', P.comebacks.length === 1 ? 'One real comeback' : `${P.comebacks.length} comebacks`, `After ${len(back.dark)} dark days, ${back.size} contributions landed in ${plural(len(back.burst), 'day')}, starting on ${dayName(back.burst[0])}.`]);
+  if (run) shapes.push(['seen same+', `${P.unseen.length} runs of unseen work`, `Versions whose opening picture never changed. The longest was ${projects[run.proj].name}, with ${run.versions} in a row over ${run.minutes} minutes.`]);
+  $('shapes').append(...shapes.map(([code, title, text]) => { const d = document.createElement('div'); d.innerHTML = '<code></code><h3></h3><p></p>'; d.children[0].textContent = code; d.children[1].textContent = title; d.children[2].textContent = text; return d; }));
+  const c = $('beat'); c.setAttribute('aria-label', `${P.cuts.length} dark stretches across 2026, the longest ${len(long)} days, and the comeback in June`);
+  const draw = () => { const w = c.clientWidth, h = c.clientHeight; if (!w) return; const r = Math.min(2, devicePixelRatio || 1), g = c.getContext('2d'); c.width = w * r; c.height = h * r; g.scale(r, r); const x = d => d / 365 * w, base = h - 30, top = Math.max(...days), W = Math.max(1, w / 365 - (w > 700 ? 1 : .2)), mid = base / 2 + 14;
+    P.cuts.forEach(([a, b]) => { g.fillStyle = '#062029'; g.fillRect(x(a), 34, x(b + 1) - x(a), base - 34); });
+    days.forEach((n, d) => { const hot = back && d >= back.burst[0] && d <= back.burst[1], v = n ? 3 + Math.sqrt(n / top) * (base - 44) / 2 : 1; g.fillStyle = hot ? '#ffb612' : n ? '#9fd3dc' : '#3f7380'; g.fillRect(x(d), mid - v, W, v * 2); });
+    g.font = '650 14px Archivo, Arial'; g.fillStyle = '#fff'; g.fillText(`${len(long)} days dark`, x(long[0]), 22); if (back) { g.fillStyle = '#ffb612'; const s = 'The comeback', m = g.measureText(s).width; g.fillText(s, Math.min(w - m, x(back.burst[0])), 22); }
+    g.fillStyle = '#a9c6cc'; g.font = '600 13px Archivo, Arial'; for (let m = 0; m < 12; m += w < 640 ? 3 : 1) g.fillText(MONTH[m].slice(0, 3), x((Date.UTC(2026, m, 1) - Date.UTC(2026, 0, 1)) / 864e5), h - 6); };
+  document.fonts.ready.then(draw); new ResizeObserver(draw).observe(c);
 }
 function buildFindings() {
   for (const f of data.findings) { const el = document.createElement('article'); el.className = 'find'; const t = document.createElement('div'); const h = document.createElement('h3'); h.textContent = f.title; const p = document.createElement('p'); p.textContent = f.text; t.append(h, p); const pics = document.createElement('div');
