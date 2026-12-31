@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ówà: my 2026, brought back from Git</title>
+<meta name="description" content="A personal archive of 2026 you can ride through. 236 of 270 addresses I shipped are gone, so old versions are rebuilt from Git and set along a road, one stop at a time.">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<meta name="theme-color" content="#ffb612">
+<meta property="og:title" content="Ówà: the opposite of 404"><meta property="og:description" content="Ride a Lagos danfo through my 2026 and bring its lost versions back."><meta property="og:url" content="https://owa-2026.vercel.app/"><meta property="og:type" content="website"><meta property="og:image" content="https://owa-2026.vercel.app/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://owa-2026.vercel.app/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#depot">Skip the ride and see every stop</a>
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Ówà, back to the start">Ówà</a>
+  <nav aria-label="Main">
+    <a href="#depot">All stops</a><a href="#findings">Findings</a><a href="#method">Method</a>
+    <button id="sound" class="plain" aria-pressed="false">Sound off</button>
+    <button id="ask" class="btn dark">Ask the conductor</button>
+  </nav>
+</header>
+<main>
+<section id="top" class="ride" aria-label="The ride through 2026">
+  <div class="stage">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="hero" id="hero">
+      <h1><span>Ówà</span></h1>
+      <p class="lede">The opposite of 404.</p>
+      <p class="why"><b id="n-gone">236</b> of the <b id="n-all">270</b> addresses I shipped in 2026 are gone. The code survived. <span class="in3d">Ride through the year and shout “Ówà!” to bring a lost version back.</span><span class="flat">So I started the old versions again, and they are all below.</span></p>
+      <div class="row"><button class="btn" id="start">Start the ride</button><a class="btn ghost" href="#depot">See every stop</a></div>
+    </div>
+    <div class="hud" id="hud" hidden>
+      <div class="when"><strong id="day">1 January</strong><span id="did"></span></div>
+      <button class="owa" id="owa"><span>Ówà!</span><small id="next">Stop the bus</small></button>
+    </div>
+    <div class="years"><canvas id="graph" height="46" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Move through the year"><i id="here"></i></div>
+    <div class="end" id="end" hidden><h2>That was 2026.</h2><p>Next year is already lit. Keep scrolling for the same archive, laid out flat.</p></div>
+  </div>
+</section>
+
+<section id="depot" class="band paper"><div class="wrap">
+  <div class="head"><h2>Every stop, in the order it happened</h2><p>Most of these are old versions, started again from their own commits. A few are pictures I saved during the year, and they say so. Choose one to look closer.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter by project"></div>
+  <ol class="grid" id="grid"></ol>
+</div></section>
+
+<section id="findings" class="band ink"><div class="wrap">
+  <div class="head"><h2>What the rebuilds showed that the commits did not</h2></div>
+  <div class="finds" id="finds"></div>
+</div></section>
+
+<section id="method" class="band gold"><div class="wrap split">
+  <div class="head"><h2>How a dead version gets back on the road</h2><p>The same line runs for every commit. When a version fails, the failure is kept as part of the record.</p>
+  <div class="row"><a class="btn dark" href="https://github.com/Ebendttl/owa">Read the code</a></div>
+  <div class="proof" role="img" aria-label="TrackR’s first page, halfway back from its 404"><b aria-hidden="true">404</b><img src="/shots/trackr-1.webp" alt="" loading="lazy" width="1280" height="800"></div></div>
+  <ol class="steps">
+    <li><h3>Find what is missing</h3><p>GitHub kept a record of every deployment. A script visited all 270 addresses on 31 December 2026 and wrote down what answered.</p></li>
+    <li><h3>Go back to the exact commit</h3><p>The code is copied out as it was that day. Secrets are never used. Apps that need a server get stand-in settings.</p></li>
+    <li><h3>Start it and take its picture</h3><p>A real browser opens the page, waits, and saves the screen, the words on it and any error.</p></li>
+    <li><h3>Compare the picture with the promise</h3><p>The commit message says what I meant to do. The picture shows what a visitor would have seen.</p></li>
+  </ol>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p class="big">Ó wà.</p>
+  <div class="cols"><p>In Yoruba, <i>ó wà</i> means “it exists”. In Lagos, it is what you shout when the bus reaches your stop.</p>
+  <p>Built by <a href="https://akinseinde.netlify.app/">Ebenezer Akinseinde</a> for the <a href="https://dev.to/challenges/new-year-2026-12-30">DEV New Year Challenge</a>. TrackR began in 2024 as shared work with Micheal, and its old footer still says so. Typeface: Archivo, SIL Open Font License.</p></div>
+</div></footer>
+
+<dialog id="stop" aria-labelledby="s-title">
+  <div class="sheet">
+    <div class="chrome"><div class="url"><span id="s-url"></span></div>
+      <div class="toggle" role="group" aria-label="Which version to show"><button id="t-now" aria-pressed="false">Today</button><button id="t-then" aria-pressed="true">Then</button></div>
+      <button class="x" id="s-close" aria-label="Close this stop">Close</button></div>
+    <div class="view" id="view"><div class="dead"><b>404</b><span id="s-dead"></span></div><img id="s-img" alt=""><iframe id="s-live" title="The old version, running" sandbox="allow-scripts allow-forms allow-same-origin" allow="geolocation" hidden></iframe></div>
+    <div class="about"><div><h2 id="s-title"></h2><p id="s-cap"></p><p id="s-note" class="note" hidden>This is old code, running as it was. Do not type real keys or passwords into it.</p></div>
+      <dl><div><dt>Date</dt><dd id="s-date"></dd></div><div><dt>The commit said</dt><dd id="s-msg"></dd></div><div hidden><dt>Gemini saw</dt><dd id="s-seen"></dd></div><div><dt>Commit</dt><dd><a id="s-sha" target="_blank" rel="noopener"></a></dd></div></dl></div>
+    <div class="moves"><button class="btn line" id="s-prev">Previous stop</button><button class="btn line" id="s-next">Next stop</button><button class="btn dark" id="s-play" hidden>Open the old version</button><button class="btn" id="s-ask">Ask about this</button></div>
+  </div>
+</dialog>
+
+<aside id="chat" class="chat" aria-label="Ask the conductor" hidden>
+  <div class="chat-top"><div class="face" aria-hidden="true"><i></i></div><div><h2>The conductor</h2><p id="chat-mode">Knows every stop on this road</p></div><button class="x" id="chat-close" aria-label="Close the chat">Close</button></div>
+  <div class="log" id="log" role="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form id="chat-form"><label class="sr" for="q">Your question</label><input id="q" name="q" autocomplete="off" maxlength="300" placeholder="Ask about any project or date"><button class="btn dark" aria-label="Send the question">Ask</button></form>
+</aside>
+<script type="module" src="/src/main.js"></script>
+</body></html>
