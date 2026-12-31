@@ -52,4 +52,4 @@ If your device asks for less motion, or cannot run WebGL 2, you get the same arc
 
 ## Credits
 
-Built with [Three.js](https://threejs.org), [GSAP](https://gsap.com) and [Vite](https://vite.dev). Typeface: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License. TrackR began in 2024 as shared work with Micheal. Map pictures inside TrackR are © OpenStreetMap contributors. MIT licence.
+Built with [Three.js](https://threejs.org), [GSAP](https://gsap.com) and [Vite](https://vite.dev). The people seen through the bus windows are fictional. Their photographs were generated with AI, cut out with `scripts/cutout.cjs`, and made to breathe, blink and wave by the shader in `src/photo-people.js`. Typeface: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License. TrackR began in 2024 as shared work with Micheal. Map pictures inside TrackR are © OpenStreetMap contributors. MIT licence.
