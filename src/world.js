@@ -95,7 +95,7 @@ export function createWorld(canvas, data, { quality = 'high', still = false } = 
   ribbon(-7.1, -7.02, 1.14, A, B, dark); ribbon(7.02, 7.1, 1.14, 22, B, dark);
 
   // ---- street lights: one state per day, on only if there was a contribution ----
-  const LAMP = 14, lamps = range(HEADSTART(), route.end, LAMP).map((s, i) => { const d = route.dayAt(s); return { s, side: i % 2 ? 1 : -1, on: d < 0 || days[d] > 0, n: d < 0 ? 12 : days[d] }; }).filter(l => !(l.s > -26 && l.s < 14));
+  const LAMP = 14, lamps = range(HEADSTART(), route.end, LAMP).map((s, i) => { const d = route.dayAt(s); return { s, side: i % 2 ? 1 : -1, on: d < 0 || days[d] > 0, n: d < 0 ? 12 : days[d] }; }).filter(l => !(l.s > -26 && l.s < 14) && !route.at.some((b, i) => l.side === (i % 2 ? -1 : 1) && l.s > b - 19 && l.s < b + 3)); // none in front of the letters or a billboard
   function HEADSTART() { return -120; }
   inst(new T.CylinderGeometry(.055, .1, 7.4, 8), dark, lamps, (o, l) => o.position.copy(at(l.s, l.side * 6.75, 3.7)));
   inst(new T.BoxGeometry(2.1, .07, .09), dark, lamps, (o, l) => { o.position.copy(at(l.s, l.side * 5.75, 7.36)); o.rotation.y = route.heading(l.s); });
